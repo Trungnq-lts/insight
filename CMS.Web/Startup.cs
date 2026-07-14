@@ -235,52 +235,6 @@ namespace CMS.Web
             #endregion
         }
 
-        private static void CreateIdentityIfNotCreated(IServiceCollection services, IConfiguration configuration)
-        {
-            var sp = services.BuildServiceProvider();
-            using (var scope = sp.CreateScope())
-            {
-                var existingUserManager = scope.ServiceProvider
-                    .GetService<UserManager<ApplicationUser>>();
-                if (existingUserManager == null)
-                {
-                    services.AddIdentity<ApplicationUser, ApplicationRole>()
-                        .AddDefaultUI()
-                        .AddEntityFrameworkStores<AppDbContext>()
-                                        .AddDefaultTokenProviders();
-                    services.AddAuthentication()
-                }
-            }
-            services.AddRazorPages()
-                .AddRazorRuntimeCompilation();
-
-            services.AddSignalR()
-            .AddJsonProtocol(options =>
-            {
-                options.PayloadSerializerOptions.IgnoreNullValues = true;
-            });
-            services.Configure<IdentityOptions>(options =>
-            {
-                // Password settings.
-                options.Password.RequireDigit = false;
-                options.Password.RequireLowercase = false;
-                options.Password.RequireNonAlphanumeric = false;
-                options.Password.RequireUppercase = false;
-                options.Password.RequiredLength = 6;
-                options.Password.RequiredUniqueChars = 1;
-
-                // Lockout settings.
-                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
-                options.Lockout.MaxFailedAccessAttempts = 5;
-                options.Lockout.AllowedForNewUsers = true;
-
-                // User settings.
-                options.SignIn.RequireConfirmedAccount = false;
-                options.User.AllowedUserNameCharacters =
-                "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
-                options.User.RequireUniqueEmail = true;
-            });
-        }
 
         private static void ConfigureCookieSettings(IServiceCollection services)
         {
