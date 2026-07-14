@@ -257,13 +257,13 @@ namespace CMS.Web
                     services.AddAuthentication()
                         .AddFacebook(facebookOptions =>
                         {
-                            facebookOptions.AppId = "3212430115702751";
-                            facebookOptions.AppSecret = "9951f4f474a8758da420057ed72e366f";
+                            facebookOptions.AppId = "";
+                            facebookOptions.AppSecret = "";
                         })
                         .AddGoogle(options =>
                         {
-                            options.ClientId = "119234687899-jehs8rilu7jjqr6o97rv2015dpjvn3kl.apps.googleusercontent.com";
-                            options.ClientSecret = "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";
+                            options.ClientId = ;
+                            options.ClientSecret = ;
                         });
                 }
             }
