@@ -224,13 +224,7 @@ namespace CMS.Web
             services.AddSingleton<ITelemetryInitializer, TelemetryEnrichment>();
             #region Plex Client
             // Create Client Options
-            var apiOptions = new ClientOptions
-            {
-                ApplicationName = "Insight HVIT Api",
-                DeviceName = "Api",
-                ClientId = new Guid("8010f26f-06ba-43f6-9dbb-3f2ffe8dc2e3"),
-                Version = "1.0.0",
-            };
+           
 
             // Create DI Provider
             services.AddLogging();
@@ -255,16 +249,6 @@ namespace CMS.Web
                         .AddEntityFrameworkStores<AppDbContext>()
                                         .AddDefaultTokenProviders();
                     services.AddAuthentication()
-                        .AddFacebook(facebookOptions =>
-                        {
-                            facebookOptions.AppId = "";
-                            facebookOptions.AppSecret = "";
-                        })
-                        .AddGoogle(options =>
-                        {
-                            options.ClientId = ;
-                            options.ClientSecret = ;
-                        });
                 }
             }
             services.AddRazorPages()
