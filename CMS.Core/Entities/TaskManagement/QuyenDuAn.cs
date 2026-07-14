@@ -1,0 +1,14 @@
+﻿using CMS.Core.SharedKernel;
+using System.Collections.Generic;
+
+namespace CMS.Core.Entities.TaskManagement
+{
+    public class QuyenDuAn : BaseEntity
+    {
+        public int DuAnId { get; set; }
+        public virtual DuAn DuAn { get; set; }
+        public int? QuyenId { get; set; }
+        public virtual Quyen Quyen { get; set; }
+        public virtual IEnumerable<ThanhVienDuAn> ThanhVienDuAn { get; set; }
+    }
+}

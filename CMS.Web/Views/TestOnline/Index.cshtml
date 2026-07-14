@@ -1,0 +1,28 @@
+﻿@model CMS.Core.Entities.DeThi
+@{
+    ViewData["Title"] = string.IsNullOrEmpty(Model.MetaUrl) ? Model.MetaUrl : Model.TenDeThi;
+    ViewBag.Url = Model.MetaUrl;
+    ViewBag.Image = Model.MetaImage;
+    ViewBag.Description = Model.MetaDescription;
+}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="text-center card">
+            <img src="@Model.MetaImage" class="img-fluid" alt="@(string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.TenDeThi)" />
+            <h1 class="h4 mt-4">
+                @Model.TenDeThi
+            </h1>
+            <h4 class="h6">
+                @Model.MoTa
+            </h4>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    setTimeout(() => {
+        window.location.href = window.location.origin + '/test-online/de-thi?metaUrl=' + encodeURI(window.location.href);
+    }, 0);
+</script>
+}

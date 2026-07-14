@@ -1,0 +1,227 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>HVIT Phaser Example</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.11.0/dist/phaser.js"></script>
+    <style type="text/css">
+        body {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <script type="text/javascript">
+
+        var config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 600,
+            scene: {
+                preload: preload,
+                create: create,
+                update: update
+            }
+        };
+        var down;
+        var game = new Phaser.Game(config);
+        var lstCard = [];
+        var Card = new Phaser.Class({
+            Extends: Phaser.GameObjects.Sprite,
+            initialize:
+                function Card(scene, x, y, thCard) {
+                    // console.log('initialize Card');
+                    this.PosX = x;
+                    this.PosY = y;
+                    this.CurrentFrame = 0;
+                    this.Scene = scene;
+                    this.Sprite = scene.add.sprite(this.PosX, this.PosY, thCard, this.CurrentFrame);
+                    this.Sprite.scaleX = 0.5;
+                    this.Sprite.scaleY = 0.5;
+                },
+            Flip: function () {
+                var me = this;
+
+                me.Scene.tweens.add({
+                    targets: me.Sprite, scaleX: 0, ease: 'Linear', duration: 100,
+                    onComplete: function () {
+                        me.CurrentFrame = 1 - me.CurrentFrame;
+                        me.Sprite.setFrame(me.CurrentFrame);
+                        me.Scene.tweens.add({ targets: me.Sprite, scaleX: 0.5, ease: 'Linear', duration: 100 });
+                    }
+                });
+            }
+        });
+
+        var Board = new Phaser.Class({
+            Extends: Phaser.GameObjects.Image,
+
+            initialize: function Board(scene) {
+                this.scene = scene;
+                this.sceneImg = scene.add.image(400, 300, 'sky');
+                this.score = 0;
+                //scoreText
+                this.matrix = [
+                    //  11, 11, 15, 15 ,
+                    //  12, 10, 16, 14 ,
+                    //  12, 10, 16, 14 ,
+                    //  13, 13, 17, 17
+                    '10a', '11a', '12a', '13a', '14a', '15a', '16a', '17a',
+                    '10b', '11b', '12b', '13b', '14b', '15b', '16b', '17b'
+                ];
+                for (let im = this.matrix.length - 1; im > 0; im--) {
+                    let j = Math.floor(Math.random() * im)
+                    let temp = this.matrix[im];
+                    this.matrix[im] = this.matrix[j];
+                    this.matrix[j] = temp;
+                }
+
+                //this.add.existing(new Card);
+                this.xx = [100, 200, 300, 400, 100, 200, 300, 400, 100, 200, 300, 400, 100, 200, 300, 400];
+                this.yy = [80, 80, 80, 80, 230, 230, 230, 230, 380, 380, 380, 380, 530, 530, 530, 530];
+                this.cards = [];
+                this.scoreText = scene.add.text(516, 16, 'score: 0', { fontSize: '32px', fill: '#000' });
+                for (var i = 0; i < 16; i++) {
+                    var card = new Card(scene, this.xx[i], this.yy[i],
+                        this.matrix[i]
+                    );
+                    //var card = new Card(scene,this.xx[i],this.yy[i],matrix[i]);
+                    scene.add.existing(card);
+                    this.cards.push(card);
+                }
+
+                this.status = [false, false, false, false, false, false, false,
+                    false, false, false, false, false, false, false];
+                this.gameOver = [false, false, false, false, false, false, false,
+                    false, false, false, false, false, false, false];
+                this.openningPos = [];
+                this.openningVal = [];
+
+            },
+            addCards: function () {
+                // body...
+                //this.cards.push(card);
+
+            },
+            flipCard: function (x, y) {
+                //55--10		140-145
+                var me = this;
+                var arrDistanceToGetMin = [];
+                for (let index = 0; index < this.xx.length; index++) {
+                    //const element = array[index];
+                    var xDistance = Phaser.Math.Distance.Between(this.xx[index], this.yy[index], x, y);
+                    arrDistanceToGetMin.push(xDistance);
+                }
+                let minVal = Math.min(...arrDistanceToGetMin);
+                let ind = arrDistanceToGetMin.indexOf(minVal);
+                // console.log('vi tri chon la '+ind +' co gia tri '+me.matrix[ind]);
+                if (me.gameOver[ind]) {
+                    //console.log('la bai da co cap ');
+                }
+                else {
+                    //console.log('la bai chua co cap ');
+                    if (me.status[ind]) {//bai ngua
+                        //console.log('la bai o day da ngua ');
+                    }
+                    else {// bai chua ngua
+                        //console.log('la bai chua ngua ');
+                        me.status[ind] = true;//update status ngua
+                        me.cards[ind].Flip();
+                        me.openningPos.push(ind);
+                        me.openningVal.push(me.matrix[ind]);
+                        // console.log('cac vi tri da ngua ');
+                        // console.log(me.openningPos);
+                        // console.log('cac ja tri da ngua ');
+                        // console.log(me.openningVal);
+                    }
+                }
+
+                setTimeout(
+                    function () {
+                        // console.log("wait");
+                        let noOpenCard = me.openningPos.length;
+                        //let noOpenCard = me.status.filter(v => v).length;
+                        if (noOpenCard > 1) {//ngua 2 quan
+                            if (me.openningVal[0].slice(0, -1) ==
+                                me.openningVal[1].slice(0, -1)) {//mo 2 quan giong nhau
+                                xShift = me.openningPos.shift();
+                                me.openningVal.shift();
+                                me.gameOver[xShift] = true;
+                                xShift = me.openningPos.shift();
+                                me.openningVal.shift();
+                                me.gameOver[xShift] = true;
+                                me.score += 10;
+                                me.scoreText.setText('Score: ' + me.score);
+                            }
+                            else {
+                                xShift = me.openningPos.shift();
+                                // console.log('vi tri dau tien bi up '+xShift);
+                                me.openningVal.shift();
+                                me.cards[xShift].Flip();//lat bai
+                                me.status[xShift] = false;//update status ngua
+                                xShift = me.openningPos.shift();
+                                // console.log('vi tri thu hai bi up '+xShift);
+                                me.openningVal.shift();
+                                me.cards[xShift].Flip();//lat bai
+                                me.status[xShift] = false;//update status ngua
+                                // console.log('cac vi tri da ngua ');
+                                // console.log(me.openningPos);
+                                // console.log('cac ja tri da ngua ');
+                                // console.log(me.openningVal);
+                            }
+
+                        }
+
+                    },
+                    1000
+                );
+
+            }
+
+
+        });
+        var cursors;
+
+        function preload() {
+            var imgNames = ['10a', '11a', '12a', '13a', '14a', '15a', '16a', '17a', '10b', '11b', '12b', '13b', '14b', '15b', '16b', '17b'];
+
+            for (var i = 0; i < 16; i++) {
+                let path = '/miniGame/assets/' + imgNames[i] + '.png';
+                // console.log(path);
+                this.load.spritesheet(
+                    //this.matrix[i],
+                    imgNames[i],
+                    path, { frameWidth: 178, frameHeight: 279 });
+            }
+            this.load.image('sky', '/miniGame/assets/sky.png');
+        }
+        var board;
+        function create() {
+            // console.log('create');
+            board = new Board(this);
+            this.add.existing(board);
+            down = false;
+
+        }
+        function update() {
+
+            if (this.input.mousePointer.isDown) {
+                down = true;
+            }
+            else {
+                if (down == true) {
+                    down = false;
+                    board.flipCard(this.input.x, this.input.y);
+
+                }
+                //console.log(this.input.x, this.input.y);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

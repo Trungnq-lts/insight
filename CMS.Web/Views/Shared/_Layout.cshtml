@@ -1,0 +1,31 @@
+﻿@inject Microsoft.ApplicationInsights.AspNetCore.JavaScriptSnippet JavaScriptSnippet
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Lotus Academy</title>
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="@(ViewBag.Url != null && !string.IsNullOrEmpty(ViewBag.Url)?ViewBag.Url :
+        (Context.Request.IsHttps?"https://":"http://") + Context.Request.Host.ToString() +Context.Request.Path)" itemprop="url">
+    <meta property="og:title" content="@ViewBag.Title" itemprop="headline">
+    <meta property="og:image" content="@(ViewBag.Image != null && ViewBag.Image.Contains("http")? ViewBag.Image :
+        (Context.Request.IsHttps?"https://":"http://") + Context.Request.Host.ToString() + ViewBag.Image)" itemprop="description">
+    <meta property="og:description" content="@ViewBag.Description" itemprop="thumbnailUrl">
+    <meta property="og:image:alt" content="@ViewData["Title"]">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    @Html.Raw(JavaScriptSnippet.FullScript)
+</head>
+<body>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

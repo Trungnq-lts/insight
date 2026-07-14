@@ -1,0 +1,90 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using CMS.Core.Entities.Media;
+using CMS.Core.SharedKernel;
+
+
+namespace CMS.Core.Services.Media
+{
+    public partial interface IDownloadService
+    {
+        /// <summary>
+        /// Gets a download
+        /// </summary>
+        /// <param name="downloadId">Download identifier</param>
+        /// <returns>Download</returns>
+        Download GetDownloadById(int downloadId);
+
+		/// <summary>
+		/// Gets downloads by identifiers
+		/// </summary>
+		/// <param name="downloadIds">Download identifiers</param>
+		/// <returns>List of download entities</returns>
+		IList<Download> GetDownloadsByIds(int[] downloadIds);
+
+		/// <summary>
+		/// Gets downloads assigned to an entity
+		/// </summary>
+		/// <param name="entity">Entity to get download for</param>
+		/// <returns>List of download entities sorted by FileVersion</returns>
+		IList<Download> GetDownloadsFor<TEntity>(TEntity entity) where TEntity : BaseEntity;
+
+		/// <summary>
+		/// Gets downloads by entity identifier
+		/// </summary>
+		/// <param name="entityId">Entity identifier</param>
+		/// <param name="entityName">Entity name</param>
+		/// <returns>List of download entities</returns>
+		IList<Download> GetDownloadsFor(int entityId, string entityName);
+
+        /// <summary>
+		/// Gets downloads by entity identifier & fileversion
+		/// </summary>
+		/// <param name="entityId">Entity identifier</param>
+		/// <param name="entityName">Entity name</param>
+        /// <param name="fileVersion">File version</param>
+		/// <returns>Download entity</returns>
+        Download GetDownloadByVersion(int entityId, string entityName, string fileVersion);
+
+        /// <summary>
+        /// Gets a download by GUID
+        /// </summary>
+        /// <param name="downloadGuid">Download GUID</param>
+        /// <returns>Download</returns>
+        Download GetDownloadByGuid(Guid downloadGuid);
+
+        /// <summary>
+        /// Deletes a download
+        /// </summary>
+        /// <param name="download">Download</param>
+        void DeleteDownload(Download download);
+
+        /// <summary>
+        /// Inserts a download
+        /// </summary>
+        /// <param name="download">Download</param>
+        void InsertDownload(Download download);
+
+        /// <summary>
+        /// Inserts a download.
+        /// </summary>
+        /// <param name="download">Download entity.</param>
+        /// <param name="stream">Data stream.</param>
+        /// <param name="fileName">File name.</param>
+        void InsertDownload(Download download, Stream stream, string fileName);
+
+		/// <summary>
+		/// Updates the download.
+		/// </summary>
+		/// <param name="download">Download.</param>
+		void UpdateDownload(Download download);
+
+		/// <summary>
+		/// Load binary data of a download
+		/// </summary>
+		/// <param name="download">Download</param>
+		/// <returns>Binary data</returns>
+		byte[] LoadDownloadBinary(Download download);
+	}
+}

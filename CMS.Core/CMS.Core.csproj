@@ -1,0 +1,122 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Entities\Interview\**" />
+    <Compile Remove="Entities\Tasks\**" />
+    <Compile Remove="IO\**" />
+    <Compile Remove="Services\Media_Archive\**" />
+    <Compile Remove="Services\Tasks\**" />
+    <Compile Remove="Utilities\Threading\**" />
+    <EmbeddedResource Remove="Entities\Interview\**" />
+    <EmbeddedResource Remove="Entities\Tasks\**" />
+    <EmbeddedResource Remove="IO\**" />
+    <EmbeddedResource Remove="Services\Media_Archive\**" />
+    <EmbeddedResource Remove="Services\Tasks\**" />
+    <EmbeddedResource Remove="Utilities\Threading\**" />
+    <None Remove="Entities\Interview\**" />
+    <None Remove="Entities\Tasks\**" />
+    <None Remove="IO\**" />
+    <None Remove="Services\Media_Archive\**" />
+    <None Remove="Services\Tasks\**" />
+    <None Remove="Utilities\Threading\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Utilities\ActionDisposable.cs" />
+    <Compile Remove="Utilities\DictionaryConverter.cs" />
+    <Compile Remove="Utilities\FileDownloadManager.cs" />
+    <Compile Remove="Utilities\HashCodeCombiner.cs" />
+    <Compile Remove="Utilities\ImagingHelper.cs" />
+    <Compile Remove="Utilities\Inflector.cs" />
+    <Compile Remove="Utilities\ObjectDumper.cs" />
+    <Compile Remove="Utilities\Prettifier.cs" />
+    <Compile Remove="Utilities\Range.cs" />
+    <Compile Remove="Utilities\SeoHelper.cs" />
+    <Compile Remove="Utilities\SmartSyndicationFeed.cs" />
+    <Compile Remove="Utilities\StringTokenizer.cs" />
+    <Compile Remove="Utilities\Throttle.cs" />
+    <Compile Remove="Utilities\TypeHelper.cs" />
+    <Compile Remove="Utilities\Watermarker.cs" />
+    <Compile Remove="Utilities\Wildcard.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac" Version="5.1.2" />
+    <PackageReference Include="CronExpressionDescriptor" Version="2.15.0" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="7.17.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.1.3" />
+    <PackageReference Include="ncrontab" Version="3.3.1" />
+    <PackageReference Include="System.Drawing.Common" Version="4.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Services\DangHocService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\DangHoc.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Interfaces\Services\IDangHocService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\DangHoc.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Interfaces\Services\IDotTuyenSinhService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\DotTuyenSinh.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Interfaces\Services\IHocLieuChiTietMonService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\HocLieuChiTietMon.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Interfaces\Services\ILoaiHocLieuService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\LoaiHocLieu.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Interfaces\Services\ILopHocService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\LopHoc.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Interfaces\Services\IVideoBaiGiangService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\VideoBaiGiang.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Services\DotTuyenSinhService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\DotTuyenSinh.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Services\HocLieuChiTietMonService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\HocLieuChiTietMon.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Services\LoaiHocLieuService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\LoaiHocLieu.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Services\LopHocService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\LopHoc.cs</CustomToolNamespace>
+    </Compile>
+    <Compile Update="Services\VideoBaiGiangService.cs">
+      <CustomToolNamespace>..\CMS.Core\Entities\VideoBaiGiang.cs</CustomToolNamespace>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Interfaces\Services\Interview\" />
+    <Folder Include="Interfaces\Services\MarketingTools\" />
+    <Folder Include="Interfaces\Services\Chat\" />
+    <Folder Include="Interfaces\Services\DiaChi\" />
+    <Folder Include="Interfaces\Services\Files\" />
+    <Folder Include="Interfaces\Services\HocLieu\" />
+    <Folder Include="Interfaces\Services\Plex\" />
+    <Folder Include="Interfaces\Services\Users\" />
+    <Folder Include="Interfaces\Services\Video\" />
+    <Folder Include="Interfaces\Services\HocVien\" />
+    <Folder Include="Interfaces\Services\ThongTin\" />
+    <Folder Include="Interfaces\Services\Socials\" />
+    <Folder Include="Interfaces\Services\NhanVien\" />
+    <Folder Include="Services\Interview\" />
+    <Folder Include="Services\MarketingTools\" />
+    <Folder Include="Services\DiaChi\" />
+    <Folder Include="Services\HocLieu\" />
+    <Folder Include="Services\Chat\" />
+    <Folder Include="Services\Files\" />
+    <Folder Include="Services\ThongTin\" />
+    <Folder Include="Services\NhanVien\" />
+    <Folder Include="Services\Video\" />
+    <Folder Include="Services\HocVien\" />
+    <Folder Include="Services\Socials\" />
+  </ItemGroup>
+
+</Project>

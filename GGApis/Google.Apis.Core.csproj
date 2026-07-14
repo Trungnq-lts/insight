@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{B668BD5B-69D1-40A4-8CAA-EB00A9C687B9}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <LangVersion>8.0</LangVersion>
+    <AssemblyName>Google.Apis.Core</AssemblyName>
+    <TargetFrameworkIdentifier>.NETFramework</TargetFrameworkIdentifier>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System">
+      <HintPath>C:\Windows\Microsoft.Net\assembly\GAC_MSIL\System\v4.0_4.0.0.0__b77a5c561934e089\System.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>C:\Users\KhanhTQ\source\repos\insight_hvit\VideoPlayer\bin\Debug\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <HintPath>C:\Users\KhanhTQ\source\repos\insight_hvit\VideoPlayer\bin\Debug\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>C:\Windows\Microsoft.Net\assembly\GAC_MSIL\System.Core\v4.0_4.0.0.0__b77a5c561934e089\System.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Google.Apis.Discovery\DiscoveryVersion.cs" />
+    <Compile Include="Google.Apis.Discovery\Features.cs" />
+    <Compile Include="Google.Apis.Discovery\IParameter.cs" />
+    <Compile Include="Google.Apis.Discovery\Parameter.cs" />
+    <Compile Include="Google.Apis.Http\BackOffHandler.cs" />
+    <Compile Include="Google.Apis.Http\ConfigurableHttpClient.cs" />
+    <Compile Include="Google.Apis.Http\ConfigurableMessageHandler.cs" />
+    <Compile Include="Google.Apis.Http\CreateHttpClientArgs.cs" />
+    <Compile Include="Google.Apis.Http\ExponentialBackOffInitializer.cs" />
+    <Compile Include="Google.Apis.Http\ExponentialBackOffPolicy.cs" />
+    <Compile Include="Google.Apis.Http\GzipDeflateHandler.cs" />
+    <Compile Include="Google.Apis.Http\HandleExceptionArgs.cs" />
+    <Compile Include="Google.Apis.Http\HandleUnsuccessfulResponseArgs.cs" />
+    <Compile Include="Google.Apis.Http\HttpClientFactory.cs" />
+    <Compile Include="Google.Apis.Http\HttpConsts.cs" />
+    <Compile Include="Google.Apis.Http\HttpExtenstions.cs" />
+    <Compile Include="Google.Apis.Http\IConfigurableHttpClientInitializer.cs" />
+    <Compile Include="Google.Apis.Http\IHttpClientFactory.cs" />
+    <Compile Include="Google.Apis.Http\IHttpExceptionHandler.cs" />
+    <Compile Include="Google.Apis.Http\IHttpExecuteInterceptor.cs" />
+    <Compile Include="Google.Apis.Http\IHttpUnsuccessfulResponseHandler.cs" />
+    <Compile Include="Google.Apis.Http\MaxUrlLengthInterceptor.cs" />
+    <Compile Include="Google.Apis.Http\StreamInterceptionHandler.cs" />
+    <Compile Include="Google.Apis.Http\StreamInterceptor.cs" />
+    <Compile Include="Google.Apis.Http\StreamReplacingHttpContent.cs" />
+    <Compile Include="Google.Apis.Http\TwoWayDelegatingHandler.cs" />
+    <Compile Include="Google.Apis.Json\ExplicitNullConverter.cs" />
+    <Compile Include="Google.Apis.Json\IJsonSerializer.cs" />
+    <Compile Include="Google.Apis.Json\JsonExplicitNull.cs" />
+    <Compile Include="Google.Apis.Json\JsonExplicitNullAttribute.cs" />
+    <Compile Include="Google.Apis.Json\NewtonsoftJsonContractResolver.cs" />
+    <Compile Include="Google.Apis.Json\NewtonsoftJsonSerializer.cs" />
+    <Compile Include="Google.Apis.Json\RFC3339DateTimeConverter.cs" />
+    <Compile Include="Google.Apis.Logging\BaseLogger.cs" />
+    <Compile Include="Google.Apis.Logging\ConsoleLogger.cs" />
+    <Compile Include="Google.Apis.Logging\ILogger.cs" />
+    <Compile Include="Google.Apis.Logging\LogLevel.cs" />
+    <Compile Include="Google.Apis.Logging\MemoryLogger.cs" />
+    <Compile Include="Google.Apis.Logging\NullLogger.cs" />
+    <Compile Include="Google.Apis.Requests.Parameters\ParameterCollection.cs" />
+    <Compile Include="Google.Apis.Requests.Parameters\ParameterUtils.cs" />
+    <Compile Include="Google.Apis.Requests.Parameters\ParameterValidator.cs" />
+    <Compile Include="Google.Apis.Requests\RequestBuilder.cs" />
+    <Compile Include="Google.Apis.Requests\RequestError.cs" />
+    <Compile Include="Google.Apis.Requests\SingleError.cs" />
+    <Compile Include="Google.Apis.Testing\VisibleForTestOnly.cs" />
+    <Compile Include="Google.Apis.Util.Store\IDataStore.cs" />
+    <Compile Include="Google.Apis.Util\ExponentialBackOff.cs" />
+    <Compile Include="Google.Apis.Util\IBackOff.cs" />
+    <Compile Include="Google.Apis.Util\IClock.cs" />
+    <Compile Include="Google.Apis.Util\Repeatable.cs" />
+    <Compile Include="Google.Apis.Util\RequestParameterAttribute.cs" />
+    <Compile Include="Google.Apis.Util\RequestParameterType.cs" />
+    <Compile Include="Google.Apis.Util\StandardResponse.cs" />
+    <Compile Include="Google.Apis.Util\StringValueAttribute.cs" />
+    <Compile Include="Google.Apis.Util\SystemClock.cs" />
+    <Compile Include="Google.Apis.Util\TaskExtensions.cs" />
+    <Compile Include="Google.Apis.Util\UriPatcher.cs" />
+    <Compile Include="Google.Apis.Util\Utilities.cs" />
+    <Compile Include="Google.Apis\ISerializer.cs" />
+    <Compile Include="Google\ApplicationContext.cs" />
+    <Compile Include="Google\GoogleApiException.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

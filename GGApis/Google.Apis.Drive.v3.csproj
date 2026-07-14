@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{C61CCD9A-961E-4481-8519-380EF5A8EB68}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <LangVersion>8.0</LangVersion>
+    <AssemblyName>Google.Apis.Drive.v3</AssemblyName>
+    <TargetFrameworkIdentifier>.NETFramework</TargetFrameworkIdentifier>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Net.Http">
+      <HintPath>C:\Users\KhanhTQ\source\repos\insight_hvit\VideoPlayer\bin\Debug\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>C:\Users\KhanhTQ\source\repos\insight_hvit\VideoPlayer\bin\Debug\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Google.Apis.Drive.v3.Data\About.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\Change.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\ChangeList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\Channel.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\Comment.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\CommentList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\Drive.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\DriveList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\File.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\FileList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\GeneratedIds.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\Permission.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\PermissionList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\Reply.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\ReplyList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\Revision.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\RevisionList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\StartPageToken.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\TeamDrive.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\TeamDriveList.cs" />
+    <Compile Include="Google.Apis.Drive.v3.Data\User.cs" />
+    <Compile Include="Google.Apis.Drive.v3\AboutResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\ChangesResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\ChannelsResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\CommentsResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\DriveBaseServiceRequest.cs" />
+    <Compile Include="Google.Apis.Drive.v3\DriveService.cs" />
+    <Compile Include="Google.Apis.Drive.v3\DrivesResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\FilesResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\PermissionsResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\RepliesResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\RevisionsResource.cs" />
+    <Compile Include="Google.Apis.Drive.v3\TeamdrivesResource.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Google.Apis.Core.csproj">
+      <Project>{b668bd5b-69d1-40a4-8caa-eb00a9c687b9}</Project>
+      <Name>Google.Apis.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="Google.Apis.csproj">
+      <Project>{14ea045e-8189-4c12-9c9f-cfa97279aef7}</Project>
+      <Name>Google.Apis</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

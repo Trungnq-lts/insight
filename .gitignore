@@ -1,0 +1,57 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/CMS.Core/obj
+/.vs
+/.vscode
+/CMS.Core/bin
+/CMS.Infrastructure/bin
+/CMS.Infrastructure/obj
+/CMS.Web/bin/Debug/netcoreapp3.1
+/CMS.Web/ClientApp/node_modules
+/CMS.Web/obj
+/CMS.Web/wwwroot/clientApp
+/CMS.Web/wwwroot/client_public
+/CMS.Web/wwwroot/ClientApp_MediaFilesManager
+/CMS.Web/wwwroot/static
+/GenCode
+/GenCode/GenCode.csproj
+/Docs/ScreenDesign update.pptx
+/Docs/DB&Function (Autosaved).xlsx
+/CMS.Web/bin/Release/netcoreapp3.1
+/VideoPlayer/bin/Debug
+/packages
+/VideoPlayer/obj/Debug
+/VideoPlayer/VideoPlayer.csproj.user
+/Plex.Api/obj
+/Plex.Api/bin/Debug/netstandard2.1
+/VideoPlayer/bin/Release
+/VideoPlayer/obj/Release
+/VideoPlayer/publish
+/Google.Apis.Auth/obj
+/Google.Apis.Auth/bin/Debug/netstandard2.0
+/CMS.Core/CMS.Core.csproj.user
+/Plex.Api/bin/Release/netstandard2.1
+/HVIT Clan
+/GGApis/Google.Apis.Auth/bin/Debug
+/GGApis/Google.Apis.Auth/obj
+/GGApis/Google.Apis.Auth/Google.Apis.Auth2.csproj.user
+/GGApis/bin/Debug
+/GGApis/obj/Debug
+/HVITVideoPlayer/bin/Debug
+/HVITVideoPlayer/obj
+/VideoPlayer/obj
+/HVITVideoPlayer/bin/Release
+/HVITVideoPlayer/publish
+/GGApis/obj/Release
+/GGApis/Google.Apis.Auth/bin/Release/netstandard2.0
+/GGApis/bin/Release
+/CMS.Web/wwwroot/FilesUpload/Anh
+/CMS.Web/CMS.Web.csproj.user
+/CMS.Infrastructure/CMS.Infrastructure.csproj.user
+/CMS.Web/ClientApp_Public/node_modules
+/CMS.Web/ClientApp_MediaFilesManager/node_modules
+/CMS.Web/ClientApp_MediaFilesManager/package-lock.json
+HVITMarketingTools/
+HVITVideoPlayer/

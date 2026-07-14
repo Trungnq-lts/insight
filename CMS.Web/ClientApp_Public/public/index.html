@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico" />
+    <link href="<%= BASE_URL %>static/css/main.css?v0.1" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Roboto:100:300,400,500,700,900|Material+Icons"
+      rel="stylesheet"
+    />
+    <script src="<%= BASE_URL %>lib/ckfinder/ckfinder.js"></script>
+     <script src="https://cdn.ckeditor.com/4.5.11/full/ckeditor.js"></script>
+    <title>Lotus Academy</title>
+  </head>
+  <body>
+    <noscript>
+      <strong>
+        We're sorry but my-app doesn't work properly without JavaScript enabled.
+        Please enable it to continue.
+      </strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+
+    <script>
+      if (window.location.hash && window.location.hash === "#_=_") {
+        window.location.hash = "";
+      }
+      (function() {
+        // make vuetify dialogs movable
+        const d = {};
+        document.addEventListener("mousedown", (e) => {
+          const closestDialog = e.target.closest(".v-dialog.v-dialog--active");
+          if (
+            e.button === 0 &&
+            closestDialog != null &&
+            e.target.classList.contains("v-card__title")
+          ) {
+            // element which can be used to move element
+            d.el = closestDialog; // element which should be moved
+            d.mouseStartX = e.clientX;
+            d.mouseStartY = e.clientY;
+            d.elStartX = d.el.getBoundingClientRect().left;
+            d.elStartY = d.el.getBoundingClientRect().top;
+            d.el.style.position = "fixed";
+            d.el.style.margin = 0;
+            d.oldTransition = d.el.style.transition;
+            d.el.style.transition = "none";
+          }
+        });
+        document.addEventListener("mousemove", (e) => {
+          if (d.el === undefined) return;
+          d.el.style.left =
+            Math.min(
+              Math.max(
+                d.elStartX + e.clientX - d.mouseStartX,
+                -(d.el.getBoundingClientRect().width - 100)
+              ),
+              window.innerWidth - 100
+            ) + "px";
+          d.el.style.top =
+            Math.min(
+              Math.max(d.elStartY + e.clientY - d.mouseStartY, 0),
+              window.innerHeight - 100
+            ) + "px";
+        });
+        document.addEventListener("mouseup", () => {
+          if (d.el === undefined) return;
+          d.el.style.transition = d.oldTransition;
+          d.el = undefined;
+        });
+        setInterval(() => {
+          // prevent out of bounds
+          const dialog = document.querySelector(".v-dialog.v-dialog--active");
+          if (dialog === null) return;
+          dialog.style.left =
+            Math.min(parseInt(dialog.style.left), window.innerWidth - 100) +
+            "px";
+          dialog.style.top =
+            Math.min(parseInt(dialog.style.top), window.innerHeight - 100) +
+            "px";
+        }, 100);
+      })();
+    </script>
+  </body>
+</html>

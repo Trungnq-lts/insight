@@ -1,0 +1,98 @@
+﻿using CMS.Core.Entities;
+using CMS.Core.Extensions;
+using CMS.Core.Interfaces;
+using CMS.Core.Interfaces.Services.QuanLyChung;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CMS.Core.Services.QuanLyChung
+{
+    public class MaNguonService : IMaNguonService
+    {
+        private readonly IRepository<MaNguon> _repo;
+        public MaNguonService(IRepository<MaNguon> repo)
+        {
+            _repo = repo;
+        }
+        public async Task CreateMaNguon(MaNguon MaNguon)
+        {
+            var existing = await _repo.Table.FirstOrDefaultAsync(x => x.SoDiem == MaNguon.SoDiem);
+
+            if (existing != null)
+            {
+                throw new InvalidOperationException("Số điểm đã tồn tại");
+            }
+            else
+            {
+                await _repo.AddAsync(MaNguon);
+            }
+        }
+
+        public async Task DeleteMaNguon(int id)
+        {
+            var MaNguon = await _repo.GetByIdAsync(id);
+            await _repo.DeleteAsync(MaNguon);
+        }
+
+        public async Task<IQueryable<MaNguon>> GetMaNguon(string keywords = null)
+        {
+            for (int i = 0; i <= 10; i++)
+            {
+                var obj = await _repo.TableUntracked.FirstOrDefaultAsync(x => x.SoDiem == i);
+                if (obj is null)
+                {
+                    var newMaNguon = new MaNguon()
+                    {
+                        TenLoai = $"Điểm {i}",
+                        SoDiem = i
+                    };
+                    _repo.Add(newMaNguon);
+                }
+            }
+            if (_repo.TableUntracked.FirstOrDefault(x => x.TenLoai == "Tiêu chuẩn") is null)
+            {
+                var obj = await _repo.TableUntracked.FirstOrDefaultAsync(x => x.SoDiem == 5);
+                if (obj is null)
+                {
+                    var newMaNguon = new MaNguon()
+                    {
+                        TenLoai = "Tiêu chuẩn",
+                        SoDiem = 5
+                    };
+                    _repo.Add(newMaNguon);
+                }
+                else
+                {
+                    obj.TenLoai = "Tiêu chuẩn";
+                    await _repo.UpdateAsync(obj);
+                }
+            }
+            var query = _repo.TableUntracked
+               .Include(x => x.DanhGiaHocVien)
+               .ThenInclude(x => x.hocVien)
+               .Where(x => true);
+            if (keywords.HasValue())
+            {
+                query = query
+                  .Where(chiuKho =>
+                      chiuKho.TenLoai.Contains(keywords)
+                  );
+            }
+            return query;
+        }
+
+        public async Task<MaNguon> GetMaNguonById(int id)
+        {
+            return await _repo.GetByIdAsync(id);
+        }
+
+        public async Task UpdateMaNguon(MaNguon MaNguon)
+        {
+            await _repo.UpdateAsync(MaNguon);
+        }
+    }
+}

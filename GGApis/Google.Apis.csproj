@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{14EA045E-8189-4C12-9C9F-CFA97279AEF7}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <LangVersion>8.0</LangVersion>
+    <AssemblyName>Google.Apis</AssemblyName>
+    <TargetFrameworkIdentifier>.NETFramework</TargetFrameworkIdentifier>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System">
+      <HintPath>C:\Windows\Microsoft.Net\assembly\GAC_MSIL\System\v4.0_4.0.0.0__b77a5c561934e089\System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <HintPath>C:\Users\KhanhTQ\source\repos\insight_hvit\VideoPlayer\bin\Debug\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>C:\Users\KhanhTQ\source\repos\insight_hvit\VideoPlayer\bin\Debug\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>C:\Windows\Microsoft.Net\assembly\GAC_MSIL\System.Core\v4.0_4.0.0.0__b77a5c561934e089\System.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Google.Apis.Download\DownloadStatus.cs" />
+    <Compile Include="Google.Apis.Download\IDownloadProgress.cs" />
+    <Compile Include="Google.Apis.Download\IMediaDownloader.cs" />
+    <Compile Include="Google.Apis.Download\MediaDownloader.cs" />
+    <Compile Include="Google.Apis.Media\MediaApiErrorHandling.cs" />
+    <Compile Include="Google.Apis.Requests\BatchRequest.cs" />
+    <Compile Include="Google.Apis.Requests\ClientServiceRequest.cs" />
+    <Compile Include="Google.Apis.Requests\HttpRequestMessageExtenstions.cs" />
+    <Compile Include="Google.Apis.Requests\IClientServiceRequest.cs" />
+    <Compile Include="Google.Apis.Requests\IDirectResponseSchema.cs" />
+    <Compile Include="Google.Apis.Requests\PageStreamer.cs" />
+    <Compile Include="Google.Apis.Requests\VersionHeaderBuilder.cs" />
+    <Compile Include="Google.Apis.Services\BaseClientService.cs" />
+    <Compile Include="Google.Apis.Services\IClientService.cs" />
+    <Compile Include="Google.Apis.Upload\IUploadProgress.cs" />
+    <Compile Include="Google.Apis.Upload\IUploadSessionData.cs" />
+    <Compile Include="Google.Apis.Upload\ResumableUpload.cs" />
+    <Compile Include="Google.Apis.Upload\ResumableUploadOptions.cs" />
+    <Compile Include="Google.Apis.Upload\UploadStatus.cs" />
+    <Compile Include="Google.Apis.Util.Store\FileDataStore.cs" />
+    <Compile Include="Google.Apis.Util.Store\NullDataStore.cs" />
+    <Compile Include="Google.Apis\ETagAction.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="Google.Apis.Core.csproj">
+      <Project>{b668bd5b-69d1-40a4-8caa-eb00a9c687b9}</Project>
+      <Name>Google.Apis.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
